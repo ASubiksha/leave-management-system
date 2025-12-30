@@ -1,0 +1,427 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+/* Hide scrollbar */
+body::-webkit-scrollbar {
+  width: 0px;
+  background: transparent;
+}
+
+.student-dashboard-wrapper {
+  height: 100vh;
+  overflow-y: scroll;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.student-dashboard-wrapper::-webkit-scrollbar {
+  display: none;
+}
+
+.student-dashboard-container {
+  display: flex;
+  min-height: 100vh;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(to right, #a5c7e2, #fffdfe, #ffffff);
+  position: relative;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+/* Topbar */
+.student-topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background-color: #a3c2fa;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 30px;
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.logo-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.student-logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: white;
+  padding: 4px;
+}
+
+.student-app-name {
+  font-size: 22px;
+  font-weight: 600;
+  color: black;
+}
+
+.student-logout-button {
+  background-color: #eaeef0;
+  color: #4e342e;
+  padding: 8px 18px;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.student-logout-button:hover {
+  background-color: #91d6f8;
+}
+
+/* Sidebar */
+.student-sidebar {
+  width: 200px;
+  background-color: #eaeef0;
+  padding-top: 80px;
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 10;
+}
+
+.student-sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.student-sidebar li {
+  padding: 15px 20px;
+  cursor: pointer;
+  color: #4e342e;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+}
+
+.student-sidebar li:hover {
+  background-color: #a3c2fa;
+}
+
+/* Main content */
+.student-content {
+  margin-left: 200px;
+  padding: 80px 40px 40px 40px;
+  flex: 1;
+  min-height: 100vh;
+  text-align: left;
+  position: relative;
+  z-index: 1;
+}
+
+.student-content h1 {
+  font-size: 26px;
+  color: #4e342e;
+  margin-bottom: 30px;
+  margin-top: 0;
+}
+
+/* Dashboard image */
+.student-dashboard-image {
+  position: absolute;
+  top: 40px;
+  right: -80px;
+  width: 600px;
+  height: auto;
+  opacity: 0.9;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 20px;
+  background: transparent;
+  mix-blend-mode: screen;
+  filter: brightness(1.05) saturate(1.15);
+}
+
+/* ✨ Tagline Box */
+.student-tagline-box {
+  text-align: left;
+  margin: 30px 0 30px 0;
+  background: linear-gradient(to right, #f8fbff, #f1f4ff);
+  padding: 30px 40px;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  max-width: 460px;
+  font-family: 'Poppins', sans-serif;
+  position: relative;
+  z-index: 2;
+}
+
+.student-tagline-main {
+  font-size: 28px;
+  font-weight: 700;
+  color: #1a237e;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.student-tagline-main::before {
+  content: "🌀";
+  font-size: 26px;
+}
+
+.student-tagline-sub {
+  font-size: 13px;
+  color: #444;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.student-tagline-sub p {
+  margin: 6px 0;
+}
+
+/* Cards */
+.student-cards-container {
+  display: flex;
+  justify-content: left;
+  gap: 30px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 2;
+}
+
+.student-card {
+  background-color: #ffe0b2;
+  border-radius: 10px;
+  padding: 30px;
+  width: 220px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease;
+}
+
+.student-card:hover {
+  transform: translateY(-4px);
+}
+
+.student-card h2 {
+  font-size: 18px;
+  color: #4e342e;
+  margin-bottom: 12px;
+}
+
+.student-card p {
+  font-size: 22px;
+  font-weight: bold;
+  color: #4e342e;
+}
+
+/* ✅ Features (Modified icon size) */
+.feature-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 30px;
+  margin-top: 40px;
+  padding-bottom: 40px;
+  animation: fadeInUp 1s ease-in;
+}
+
+.feature-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 24px 20px;
+  height: 180px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+  position: relative;
+}
+
+.feature-item:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.1);
+  background-color: #f7faff;
+}
+
+.feature-item img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  margin-bottom: 14px;
+  transition: transform 0.3s ease;
+}
+
+.feature-item:hover img {
+  transform: scale(1.1);
+}
+
+.feature-item p {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+/* Animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ✅ Role Cards */
+.student-roles-section {
+  display: flex;
+  gap: 30px;
+  margin-top: 40px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 2;
+}
+
+.student-role-card {
+  flex: 1;
+  min-width: 260px;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+  font-family: 'Poppins', sans-serif;
+  background-color: #ffffff;
+  color: #444;
+  transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
+}
+
+.student-role-card:hover {
+  transform: translateY(-6px);
+  background: linear-gradient(135deg, #ade0fd, #b9ebf8);
+  color: white;
+}
+
+.student-role-card h3 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.student-role-card p {
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* ✅ Leave Modules */
+.leave-modules-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+  margin-top: 40px;
+  z-index: 2;
+  position: relative;
+}
+
+.leave-module-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 160px;
+  border-radius: 16px;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+  color: #333;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease;
+  padding: 16px;
+  font-family: 'Poppins', sans-serif;
+  background-repeat: no-repeat;
+  background-position: top center;
+  background-size: 48px;
+}
+
+.leave-module-card img {
+  width: 8000px;
+  height: 80px;
+  object-fit: contain;
+  margin-bottom: 6px;
+  transition: transform 0.3s ease;
+}
+
+.leave-module-card:hover img {
+  transform: scale(1.1);
+}
+
+.leave-module-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 18px rgba(0, 0, 0, 0.15);
+}
+
+/* Background color classes */
+.blue-bg { background-color: #e3fdf3; }
+.green-bg { background-color: #e0f7fa; }
+.yellow-bg { background-color: #e0fffc; }
+.pink-bg { background-color: #e3f2fd; }
+.peach-bg { background-color: #e0f9ff; }
+.red-bg { background-color: #e8f5e9; }
+.sky-bg { background-color: #e1f5fe; }
+.mint-bg { background-color: #e8f5e9; }
+
+/* 👇 For cards with image backgrounds */
+.image-bg-card {
+  background-size: 48px;
+  background-repeat: no-repeat;
+  background-position: top center;
+  position: relative;
+  padding-top: 65px;
+  background-color: white;
+}
+
+/* 👇 Overlay container for text */
+.image-card-overlay {
+  background: transparent;
+  padding-top: 10px;
+  color: #222;
+  font-weight: 600;
+  font-size: 15px;
+  text-align: center;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,151 @@
+/* 📸 Background Blur & Centered Card */
+.leave-status-background {
+  height: 100vh;
+  background: url('./photos/homehomepage.jpg') no-repeat center center / cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.leave-status-background::before {
+  content: '';
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  backdrop-filter: blur(6px);
+  background: rgba(255, 255, 255, 0.4);
+  z-index: 0;
+}
+
+/* 🧾 Leave Card */
+.leave-status-card {
+  position: relative;
+  z-index: 2;
+  background-color: #fff3e0; /* Cream */
+  padding: 35px 30px;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 720px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15);
+  animation: fadeInUp 0.5s ease-in-out;
+}
+
+.leave-status-card h3 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #2e334e;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+/* 📋 Table */
+.leave-table-wrapper {
+  width: 100%;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+table th,
+table td {
+  border: 1px solid #ddd;
+  padding: 12px 10px;
+  text-align: center;
+  font-size: 15px;
+}
+
+table th {
+  background-color: #3f576b; /* Deep brown */
+  color: white;
+  font-weight: bold;
+}
+
+table tr:nth-child(even) {
+  background-color: #fbe9e7; /* Light cream rows */
+}
+
+.approved {
+  color: #136e92;
+  font-weight: 600;
+}
+
+.pending {
+  color: #002df5;
+  font-weight: 600;
+}
+
+.rejected {
+  color: #682fd3;
+  font-weight: 600;
+}
+
+/* ✅ Dashboard Button Container */
+.dashboard-button-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+/* 🚀 Stylish Return Button */
+.return-dashboard-link {
+  font-size: 15px;
+  font-weight: 600;
+  color: white;
+  background: linear-gradient(to right, #5898c4, #63758d); /* Brown gradient */
+  padding: 12px 24px;
+  border-radius: 30px;
+  text-decoration: none;
+  text-align: center;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border: none;
+}
+
+.return-dashboard-link:hover {
+  background: linear-gradient(to right, #37405d, #485879);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+  transform: translateY(-2px);
+}
+
+/* 🎯 Fade-in animation */
+@keyframes fadeInUp {
+  0% {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* 📱 Mobile */
+@media (max-width: 480px) {
+  .leave-status-card {
+    padding: 20px 15px;
+    max-width: 92%;
+  }
+
+  table th,
+  table td {
+    font-size: 13px;
+    padding: 10px 6px;
+  }
+
+  .return-dashboard-link {
+    font-size: 14px;
+    padding: 10px 20px;
+  }
+}
+
+
+
+
+

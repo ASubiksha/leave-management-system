@@ -1,0 +1,152 @@
+/* Background setup */
+.admin-leave-container {
+  min-height: 100vh;
+  background: url('./photos/studentdash.jpg') no-repeat center center/cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  position: relative;
+}
+
+/* Blurred overlay */
+.admin-leave-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  backdrop-filter: blur(6px);
+  background: rgba(255, 255, 255, 0.6);
+  z-index: 0;
+}
+
+/* Table card */
+.admin-leave-box {
+  position: relative;
+  z-index: 1;
+  background-color: rgba(255, 253, 245, 0.95); /* Soft cream */
+  padding: 30px 25px;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  width: 100%;
+  max-width: 1000px;
+  overflow-x: auto;
+}
+
+/* Heading */
+.admin-leave-box h2 {
+  text-align: center;
+  color: #075d96;
+  margin-bottom: 20px;
+  font-size: 24px;
+}
+
+/* Table styling */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+}
+
+table th,
+table td {
+  border: 1px solid #ccc;
+  padding: 12px 15px;
+  text-align: center;
+  font-size: 15px;
+}
+
+table th {
+  background-color: #597e96;
+  color: white;
+  font-weight: 600;
+}
+
+table tr:nth-child(even) {
+  background-color: #faf9f6;
+}
+
+/* Status colors */
+.pending {
+  color: #e67e22;
+  font-weight: 600;
+}
+.approved {
+  color: #27ae60;
+  font-weight: 600;
+}
+.rejected {
+  color: #c0392b;
+  font-weight: 600;
+}
+
+/* Action buttons */
+.approve-btn,
+.reject-btn {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  margin: 3px;
+  transition: background-color 0.3s ease;
+}
+
+.approve-btn {
+  background-color: #27ae60;
+  color: white;
+}
+.approve-btn:hover {
+  background-color: #219150;
+}
+
+.reject-btn {
+  background-color: #c0392b;
+  color: white;
+}
+.reject-btn:hover {
+  background-color: #a93226;
+}
+
+/* Back button */
+.back-btn {
+  display: block;
+  margin: 0 auto;
+  padding: 10px 18px;
+  background-color: #597e96;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.back-btn:hover {
+  background-color: #82acf8;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .admin-leave-box {
+    padding: 20px 15px;
+  }
+
+  table th,
+  table td {
+    padding: 10px 8px;
+    font-size: 13px;
+  }
+
+  .approve-btn,
+  .reject-btn {
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+}
+
+
